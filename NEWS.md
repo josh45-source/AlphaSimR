@@ -1,3 +1,9 @@
+# AlphaSimR (development version)
+
+## Bug fixes
+
+* Individuals with a missing value for the selection trait, such as a cohort that has not been phenotyped yet, no longer stop selection, model fitting or `writePlink` for the whole population. The selection functions rank only individuals with a value and count the rest toward `onShortfall`. `RRBLUP`, its variants and `pedBLUP` fit only the individuals with a record, and `setEBV` still predicts the others. A multiple trait model leaves out individuals with no trait recorded, but still needs every trait on each individual it keeps. `writePlink` writes a missing phenotype as -9.
+
 # AlphaSimR 3.0.1
 
 * Fixed the help pages of the `SimParam` methods, which the development version of R reports for documenting arguments without a usage section.
