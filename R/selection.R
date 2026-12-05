@@ -162,7 +162,7 @@ dropMissingResponse = function(eligible, response){
 #'
 #' # Create population
 #' pop = newPop(founderPop, simParam=SP)
-#' pop2 = randCross(pop, nCrosses = 3, nProgeny = 4)
+#' pop2 = randCross(pop, nCrosses = 3, nProgeny = 4, simParam = SP)
 #'
 #' # Create a nested MultiPop
 #' mp1 = splitPop(

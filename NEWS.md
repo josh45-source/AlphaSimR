@@ -1,8 +1,23 @@
-# AlphaSimR (development version)
+# AlphaSimR 3.0.2.9001
 
 ## Bug fixes
 
 * Individuals with a missing value for the selection trait, such as a cohort that has not been phenotyped yet, no longer stop selection, model fitting or `writePlink` for the whole population. The selection functions rank only individuals with a value and count the rest toward `onShortfall`. `RRBLUP`, its variants and `pedBLUP` fit only the individuals with a record, and `setEBV` still predicts the others. A multiple trait model leaves out individuals with no trait recorded, but still needs every trait on each individual it keeps. `writePlink` writes a missing phenotype as -9.
+
+# AlphaSimR 3.0.2
+
+## Changes to results from a seed
+
+* `RRBLUP`, `RRBLUP_D`, `RRBLUP_GCA` and `RRBLUP_SCA` with `solver="cg"` give slightly different estimates of the variance components, and so of the marker effects, when they estimate the components, because the simulated records of each REML iteration are solved to a looser tolerance and its step to one that follows the size of the step. The estimates move by less than 0.05 percent, well within their Monte Carlo error.
+
+## Performance
+
+* `RRBLUP`, `RRBLUP_D`, `RRBLUP_GCA` and `RRBLUP_SCA` with `solver="cg"` estimate the variance components about 20 percent faster.
+
+## Bug fixes
+
+* Fixed help page examples that relied on finding `SP` without passing it as `simParam`, and so failed when run outside the global environment, as on the package website.
+* Removed tests that passed negative or missing values to unsigned arguments of the C++ code, which the undefined behavior sanitizer reports.
 
 # AlphaSimR 3.0.1
 
